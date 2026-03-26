@@ -1,0 +1,24 @@
+{
+  "name": "你的人際關係鑑定報告",
+  "slug": "relationship-quiz",
+  "version": "1.0.0",
+  "description": "14 道情境題鑑定你的人際屬性！找出誰是你的完美伴侶、神仙同事、靈魂玩伴與天生敵人。分享專屬連結和朋友配對！",
+  "author": "",
+  "category": "other",
+  "tags": ["quiz", "personality", "zodiac", "blood-type", "relationship", "social"],
+  "ads": {
+    "enabled": false,
+    "slots": ["header", "sidebar", "footer"]
+  },
+  "cdn": {
+    "entrypoint": "index.html",
+    "assets": [
+      "style.css",
+      "main.js",
+      "ads/ad-loader.js",
+      "assets/og-image.webp"
+    ]
+  },
+  "publishedAt": null,
+  "createdAt": "2026-03-26"
+}

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星座 x 血型配對測驗｜找出你的命中註定！完美伴侶、靈魂玩伴、天生剋星一次揭曉</title>
+  <meta name="description" content="14 道情境題鑑定你的人際屬性！找出誰是你的完美伴侶、神仙同事、靈魂玩伴與天生敵人。分享專屬連結，和朋友配對看看你們是什麼關係！" />
+
+  <!-- OG Tags -->
+  <meta property="og:title" content="星座 x 血型配對測驗｜找出你的命中註定！" />
+  <meta property="og:description" content="14 道情境題，用你的星座和血型鑑定誰是你的完美伴侶、靈魂玩伴、天生剋星！分享連結給朋友，配對看看你們什麼關係" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/og-image.webp" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="zh_TW" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="星座 x 血型配對測驗｜找出你的命中註定！" />
+  <meta name="twitter:description" content="14 道情境題，用你的星座和血型鑑定誰是你的完美伴侶、靈魂玩伴、天生剋星！分享連結給朋友，配對看看你們什麼關係" />
+  <meta name="twitter:image" content="./assets/og-image.webp" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- Header Ad -->
+  <header>
+    <div class="ad-slot ad-slot--header" data-ad-slot="header" aria-label="Advertisement"></div>
+  </header>
+
+  <main class="tool-layout">
+    <div class="tool-content">
+      <div id="app-container" class="glass-card app-card">
+
+        <!-- ═══════ Screen: Start (Normal Mode) ═══════ -->
+        <div id="screen-start" class="screen active">
+          <div class="aurora-orb aurora-orb--1"></div>
+          <div class="aurora-orb aurora-orb--2"></div>
+          <h1 class="gradient-title">星座 x 血型配對測驗</h1>
+          <p class="subtitle text-muted">找出你的命中註定！完美伴侶、靈魂玩伴、天生剋星一次揭曉</p>
+
+          <div class="start-visual">
+            <p class="picker-hint text-muted">點選你的星座</p>
+            <div class="zodiac-ring" id="zodiac-picker">
+              <span class="zodiac-chip" data-value="牡羊座" style="--i:0">牡羊</span>
+              <span class="zodiac-chip" data-value="金牛座" style="--i:1">金牛</span>
+              <span class="zodiac-chip" data-value="雙子座" style="--i:2">雙子</span>
+              <span class="zodiac-chip" data-value="巨蟹座" style="--i:3">巨蟹</span>
+              <span class="zodiac-chip" data-value="獅子座" style="--i:4">獅子</span>
+              <span class="zodiac-chip" data-value="處女座" style="--i:5">處女</span>
+              <span class="zodiac-chip" data-value="天秤座" style="--i:6">天秤</span>
+              <span class="zodiac-chip" data-value="天蠍座" style="--i:7">天蠍</span>
+              <span class="zodiac-chip" data-value="射手座" style="--i:8">射手</span>
+              <span class="zodiac-chip" data-value="摩羯座" style="--i:9">摩羯</span>
+              <span class="zodiac-chip" data-value="水瓶座" style="--i:10">水瓶</span>
+              <span class="zodiac-chip" data-value="雙魚座" style="--i:11">雙魚</span>
+            </div>
+            <p class="picker-hint text-muted">點選你的血型</p>
+            <div class="blood-badges" id="blood-picker">
+              <span class="blood-badge blood-badge--a" data-value="A型">A</span>
+              <span class="blood-badge blood-badge--b" data-value="B型">B</span>
+              <span class="blood-badge blood-badge--ab" data-value="AB型">AB</span>
+              <span class="blood-badge blood-badge--o" data-value="O型">O</span>
+            </div>
+          </div>
+
+          <p id="participant-count" class="participant-count text-muted hidden"></p>
+
+          <div class="action-buttons mt-6">
+            <button id="btn-start" class="btn btn-primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg> 開始鑑定
+            </button>
+          </div>
+        </div>
+
+        <!-- ═══════ Screen: Invite (Challenged Mode) ═══════ -->
+        <div id="screen-invite" class="screen hidden">
+          <div class="aurora-orb aurora-orb--1"></div>
+          <div class="invite-badge">挑戰書</div>
+          <h1 class="gradient-title invite-title">來測測看</h1>
+          <p class="invite-question">你是 <strong id="invite-name" class="text-accent"></strong> 的命中註定？<br>還是命中剋星？</p>
+
+          <div class="start-visual">
+            <p class="picker-hint text-muted">點選你的星座</p>
+            <div class="zodiac-ring" id="invite-zodiac-picker">
+              <span class="zodiac-chip" data-value="牡羊座" style="--i:0">牡羊</span>
+              <span class="zodiac-chip" data-value="金牛座" style="--i:1">金牛</span>
+              <span class="zodiac-chip" data-value="雙子座" style="--i:2">雙子</span>
+              <span class="zodiac-chip" data-value="巨蟹座" style="--i:3">巨蟹</span>
+              <span class="zodiac-chip" data-value="獅子座" style="--i:4">獅子</span>
+              <span class="zodiac-chip" data-value="處女座" style="--i:5">處女</span>
+              <span class="zodiac-chip" data-value="天秤座" style="--i:6">天秤</span>
+              <span class="zodiac-chip" data-value="天蠍座" style="--i:7">天蠍</span>
+              <span class="zodiac-chip" data-value="射手座" style="--i:8">射手</span>
+              <span class="zodiac-chip" data-value="摩羯座" style="--i:9">摩羯</span>
+              <span class="zodiac-chip" data-value="水瓶座" style="--i:10">水瓶</span>
+              <span class="zodiac-chip" data-value="雙魚座" style="--i:11">雙魚</span>
+            </div>
+            <p class="picker-hint text-muted">點選你的血型</p>
+            <div class="blood-badges" id="invite-blood-picker">
+              <span class="blood-badge blood-badge--a" data-value="A型">A</span>
+              <span class="blood-badge blood-badge--b" data-value="B型">B</span>
+              <span class="blood-badge blood-badge--ab" data-value="AB型">AB</span>
+              <span class="blood-badge blood-badge--o" data-value="O型">O</span>
+            </div>
+          </div>
+
+          <div class="action-buttons mt-6">
+            <button id="btn-accept" class="btn btn-primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg> 接受挑戰
+            </button>
+          </div>
+        </div>
+
+        <!-- ═══════ Screen: Quiz (14 Questions) ═══════ -->
+        <div id="screen-quiz" class="screen hidden">
+          <div class="quiz-header">
+            <div class="stage-label" id="stage-label">第一階段：生活頻率</div>
+            <div class="progress-bar">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div class="question-counter text-muted">
+              問題 <span id="q-current">1</span> / <span id="q-total">14</span>
+            </div>
+          </div>
+          <div class="question-illustration-wrap">
+            <img id="question-illustration" class="question-illustration" alt="題目情境" loading="eager" />
+          </div>
+          <h2 id="question-text" class="question-text"></h2>
+          <div id="options-container" class="options-container"></div>
+          <div class="quiz-nav">
+            <button id="btn-back" class="btn btn-secondary btn-back hidden">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> 上一題
+            </button>
+          </div>
+        </div>
+
+        <!-- ═══════ Screen: Name Input ═══════ -->
+        <div id="screen-name" class="screen hidden">
+          <div class="aurora-orb aurora-orb--2"></div>
+          <h2 class="gradient-title">鑑定完成！</h2>
+          <p class="text-muted">輸入你的名字，解鎖專屬鑑定報告</p>
+          <div class="name-input-wrap">
+            <input type="text" id="input-name" class="glass-input" placeholder="你的名字 / 暱稱" maxlength="20" autocomplete="off" />
+          </div>
+          <div class="action-buttons mt-6">
+            <button id="btn-generate" class="btn btn-primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> 產生報告
+            </button>
+          </div>
+        </div>
+
+        <!-- ═══════ Screen: Result ═══════ -->
+        <div id="screen-result" class="screen hidden">
+
+          <!-- Pairing Verdict (only for invited users) -->
+          <div id="pairing-verdict" class="pairing-verdict hidden">
+            <div class="verdict-label">鑑定結果</div>
+            <p class="verdict-text">你是 <strong id="verdict-inviter" class="text-accent"></strong> 命中註定的</p>
+            <h2 id="verdict-relation" class="verdict-relation"></h2>
+          </div>
+
+          <!-- Report Card -->
+          <div class="report-card glass-card">
+            <div class="report-header">
+              <span id="report-user-name" class="report-name"></span> 的人際關係鑑定報告
+            </div>
+
+            <div class="report-avatar-wrap">
+              <img id="result-image" class="report-avatar" alt="人設形象" />
+            </div>
+
+            <div id="result-nickname" class="result-nickname"></div>
+            <div id="result-zodiac-blood" class="result-zodiac-blood"></div>
+
+            <!-- Dimension Bars -->
+            <div id="dimension-bars" class="dimension-bars"></div>
+
+            <!-- Virus Copy -->
+            <div id="result-copy" class="result-copy"></div>
+
+            <!-- 2x2 Pairing Grid -->
+            <div class="pairing-grid">
+              <div class="pair-card pair-card--lover" id="pair-lover">
+                <div class="pair-label">完美伴侶</div>
+                <div class="pair-zodiac"></div>
+                <div class="pair-blood"></div>
+              </div>
+              <div class="pair-card pair-card--colleague" id="pair-colleague">
+                <div class="pair-label">神仙同事</div>
+                <div class="pair-zodiac"></div>
+                <div class="pair-blood"></div>
+              </div>
+              <div class="pair-card pair-card--friend" id="pair-friend">
+                <div class="pair-label">靈魂玩伴</div>
+                <div class="pair-zodiac"></div>
+                <div class="pair-blood"></div>
+              </div>
+              <div class="pair-card pair-card--enemy" id="pair-enemy">
+                <div class="pair-label">天生敵人</div>
+                <div class="pair-zodiac"></div>
+                <div class="pair-blood"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="share-link-wrap" id="share-link-wrap">
+            <label class="select-label">你的專屬分享連結</label>
+            <div class="share-link-box">
+              <input type="text" id="share-link" class="glass-input share-link-input" readonly />
+              <button id="btn-copy-link" class="btn btn-small">複製</button>
+            </div>
+          </div>
+
+          <div class="action-buttons mt-6">
+            <button id="btn-share" class="btn btn-primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> 分享結果
+            </button>
+            <button id="btn-restart" class="btn btn-secondary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> 重新測驗
+            </button>
+          </div>
+
+          <div id="toast" class="toast hidden">已複製到剪貼簿！</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Sidebar Ad -->
+    <aside class="tool-sidebar">
+      <div class="ad-slot ad-slot--sidebar" data-ad-slot="sidebar" aria-label="Advertisement"></div>
+    </aside>
+  </main>
+
+  <!-- Footer Ad -->
+  <footer>
+    <div class="ad-slot ad-slot--footer" data-ad-slot="footer" aria-label="Advertisement"></div>
+  </footer>
+
+  <script src="./main.js"></script>
+  <script src="./ads/ad-loader.js"></script>
+</body>
+</html>
